@@ -18,7 +18,7 @@ project:
 
 classification:
   arxiv: ["math.GT", "math.MG"]
-  msc2020: ["51M04", "57N05", "55M20"]
+  msc2020: ["51M04", "55M20", "52A10"]
 
 sources:
   - title: "A survey on the square peg problem"
