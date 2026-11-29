@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Vaughan's Inscribed Rectangle Theorem for Continuous Jordan Curves in Lean 4"
+  description: >-
+    A complete, sorry-free, self-contained Lean 4 / Mathlib formalization of Herbert Vaughan's
+    theorem (1977): every continuous Jordan curve (topological embedding of the circle into R^2)
+    admits an inscribed rectangle. Matches InscribedSquare.exists_inscribed_rectangle from
+    google-deepmind/formal-conjectures verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.GT", "math.MG"]
+  msc2020: ["51M04", "57N05", "55M20"]
+
+sources:
+  - title: "A survey on the square peg problem"
+    authors:
+      - "Benjamin Matschke"
+    id: "doi:10.1090/noti1100"
+    type: "paper"
+    location: "https://doi.org/10.1090/noti1100"
+    relationship: "independently-proves"
+    note: >-
+      Notices of the AMS 61(4) (2014), 346-352, presenting Herbert Vaughan's (1977) theorem that
+      every continuous Jordan curve in R^2 inscribes a rectangle via a topological embedding of
+      the Mobius strip (and hence RP^2) into R^3. Rather than invoking the Jordan Curve Theorem
+      or external algebraic homology libraries, this Lean 4 formalization proves the impossibility
+      of embedding RP^2 into R^3 directly by constructing a Q_16-equivariant map S^3 -> S^2 from
+      Vaughan's capped Mobius-strip map, extracting a Q_16-invariant 3-coloring and chi-equivariant
+      sign on S^3, and deriving a combinatorial contradiction via a mod-2 cup-cube invariant
+      I(K, s, ord) on iterated barycentric subdivisions of a 64-tetrahedron Q_16-invariant join
+      J = C_8 * C_8' in S^3.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/InscribedSquare.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem declaration InscribedSquare.exists_inscribed_rectangle and structure
+      InscribedSquare.IsRectangle match google-deepmind/formal-conjectures commit
+      f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+
+status:
+  scope: >-
+    Proves InscribedSquare.exists_inscribed_rectangle unconditionally for every continuous
+    Jordan curve (IsEmbedding gamma) without sorry, native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
+        the 4,500-line self-contained proof from scratch (Vaughan's capped RP^2 -> R^3 map,
+        Q_16-equivariant S^3 -> S^2 frame map, abstract Q_16-equivariant 3D simplicial
+        pseudomanifolds, mod-2 cup-cube invariance under sign change, orbit reordering, and
+        barycentric subdivision, and mesh-contraction pigeonhole contradiction); coordination,
+        originality audit, Lean 4.35.0-rc2 packaging, and independent verification by
+        Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement and the
+        Q_16-equivariant simplicial mod-2 obstruction architecture, enforced strict
+        originality and standard-axiom constraints, and ran independent kernel and
+        comparator verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration InscribedSquare.exists_inscribed_rectangle and structure
+    InscribedSquare.IsRectangle match google-deepmind/formal-conjectures commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses
+    were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "InscribedSquare"
+  statements:
+    - source: "Vaughan (1977) / Matschke (2014) / FormalConjectures Wikipedia/InscribedSquare.lean"
+      lean: "InscribedSquare.exists_inscribed_rectangle"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of InscribedSquare.exists_inscribed_rectangle
+        from FormalConjectures/Wikipedia/InscribedSquare.lean; proved using only
+        [propext, Classical.choice, Quot.sound].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
